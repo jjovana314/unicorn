@@ -1,16 +1,16 @@
 # Unicorn
 
-FastAPI servis za kreiranje kriterijuma za zapošljavanje i ocenjivanje kandidata na osnovu uploadovanog CV fajla (`.pdf`, `.txt`, `.md`), uz automatsko parsiranje podataka kandidata i čuvanje rezultata u PostgreSQL bazi.
+A FastAPI service for defining job screening criteria and evaluating candidates from uploaded CV files (`.pdf`, `.txt`, `.md`), featuring automatic candidate contact parsing and PostgreSQL persistence.
 
-## Stack
+## Tech Stack
 
 - Python, FastAPI, Pydantic, SQLAlchemy 2.x, `uv`
 - PostgreSQL (`psycopg`), `pypdf`, `python-dotenv`
 
-## Pokretanje lokalno
+## Local Setup
 
-1. Kreiraj `.env` na osnovu `.env.example` i podesi `DATABASE_URL`.
-2. Instaliraj zavisnosti i pokreni server:
+1. Create a `.env` file based on `.env.example` and configure `DATABASE_URL`.
+2. Install dependencies and start the development server:
 
 ```bash
 uv sync
