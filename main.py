@@ -141,21 +141,17 @@ def create_criteria(
 def parse_candidate_info(cv_text: str) -> tuple[str, str, str | None, str | None]:
     lines = [line.strip() for line in cv_text.splitlines() if line.strip()]
 
-    # 1. Ime — obično prvi red u CV-ju
     full_name = lines[0][:200] if lines else "Unknown Candidate"
 
-    # 2. Email
     email_match = re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", cv_text)
     email = email_match.group(0) if email_match else "unknown@example.com"
 
-    # 3. Telefon (npr. (+381) 60 141 9979 ili +381 60 ...)
     phone_match = re.search(
         r"(\+?\d{1,3}[\s.-]?)?\(?\d{2,4}\)?[\s.-]?\d{2,4}[\s.-]?\d{3,4}",
         cv_text,
     )
     phone = phone_match.group(0).strip() if phone_match else None
 
-    # 4. Lokacija — npr. "City, Country" ili poznati gradovi iz zaglavlja
     location: str | None = None
     header_text = " | ".join(lines[:4])
     loc_match = re.search(
