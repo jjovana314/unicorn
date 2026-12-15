@@ -1,0 +1,26 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments & uv
+.venv/
+venv/
+ENV/
+
+# macOS
+.DS_Store
+
+# Uploaded / temp test files (ako zatreba)
+*.log
