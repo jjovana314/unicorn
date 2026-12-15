@@ -28,7 +28,7 @@ uv run fastapi dev main.py
 
 In the current evaluator, `overall_score` is an unweighted percentage (`0.0` to `100.0`) of matched criteria:
 
-$$\text{overall\_score} = \frac{\text{matched criteria count}}{\text{total evaluated criteria count}} \times 100$$
+`overall_score = (matched criteria count / total evaluated criteria count) * 100`
 
 It evaluates all items across `required_skills`, `nice_to_have`, `languages`, `education`, and `domain` with equal weight per item.
 
